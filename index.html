@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clara Compete</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #042B0B;
+    --warm: #F7EFE6;
+    --green-20: #042B0B33;
+    --green-40: #042B0B66;
+    --green-50: #042B0B80;
+    --green-70: #042B0BB3;
+    --near-black: #1A1A1A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--warm);
+    color: var(--near-black);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* ── HEADER ── */
+  header {
+    background: var(--green);
+    color: var(--warm);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 1px solid var(--green);
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    color: var(--warm);
+  }
+  header span.tagline {
+    font-size: 11px;
+    color: var(--warm);
+    opacity: 0.55;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* ── LAYOUT ── */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 81px);
+  }
+  /* ── SIDEBAR ── */
+  aside {
+    background: white;
+    border-right: 1px solid var(--green-20);
+    padding: 20px 0;
+    overflow-y: auto;
+    max-height: calc(100vh - 81px);
+    position: sticky;
+    top: 0;
+  }
+  aside .section-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-50);
+    padding: 0 20px 10px;
+  }
+  .brand-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 9px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--near-black);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+    border-left: 2px solid transparent;
+  }
+  .brand-btn:hover {
+    background: var(--warm);
+    color: var(--green);
+  }
+  .brand-btn.active {
+    background: var(--green);
+    color: var(--warm);
+    border-left-color: var(--warm);
+    font-weight: 500;
+  }
+  /* ── SEARCH ── */
+  .search-wrap {
+    padding: 0 20px 16px;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--warm);
+    border: 1px solid var(--green-20);
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--near-black);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus {
+    border-color: var(--green-40);
+  }
+  .search-wrap input::placeholder {
+    color: var(--green-50);
+  }
+  /* ── CONTENT AREA ── */
+  .content {
+    padding: 36px 48px;
+    overflow-y: auto;
+  }
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+    color: var(--green-50);
+    text-align: center;
+  }
+  .empty-state .icon {
+    font-size: 36px;
+    opacity: 0.4;
+  }
+  .empty-state p {
+    font-size: 12px;
+    max-width: 220px;
+    line-height: 1.6;
+  }
+  /* ── BRAND HEADER ── */
+  .brand-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--green-20);
+  }
+  .brand-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--green);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .brand-header .meta {
+    font-size: 11px;
+    color: var(--green-50);
+    letter-spacing: 0.05em;
+  }
+  /* ── COMPETITOR CARDS ── */
+  .competitors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .competitor-card {
+    background: white;
+    border: 1px solid var(--green-20);
+    border-radius: 8px;
+    padding: 16px 20px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .competitor-card:hover {
+    border-color: var(--green-40);
+    box-shadow: 0 2px 12px rgba(4,43,11,0.07);
+  }
+  .competitor-card .comp-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .competitor-card .comp-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--near-black);
+  }
+  .competitor-card .comp-mfr {
+    font-size: 11px;
+    color: var(--green-50);
+  }
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .link-pill {
+    display: inline-block;
+    text-decoration: none;
+    border: 1px solid var(--green-40);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--near-black);
+    background: white;
+    transition: background 0.13s, color 0.13s, border-color 0.13s;
+    letter-spacing: 0.02em;
+  }
+  .link-pill:hover {
+    background: var(--green);
+    color: var(--warm);
+    border-color: var(--green);
+  }
+  /* ── COUNT BADGE ── */
+  .count-badge {
+    display: inline-block;
+    background: var(--warm);
+    border: 1px solid var(--green-20);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 10px;
+    color: var(--green-70);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clara Compete</h1>
+  <span class="tagline">Competitor Ads Intelligence</span>
+</header>
+<main>
+  <aside>
+    <div class="search-wrap">
+      <input type="text" id="brandSearch" placeholder="Search brand..." oninput="filterBrands(this.value)" />
+    </div>
+    <div class="section-label">Brands</div>
+    <div id="brandList"></div>
+  </aside>
+  <div class="content" id="content">
+    <div class="empty-state">
+      <div class="icon">🔍</div>
+      <p>Select a brand to explore competitor ads across platforms.</p>
+    </div>
+  </div>
+</main>
+<script>
+const DATA = {
+  "ACT": [
+    { name: "Listerine", mfr: "J&J" },
+    { name: "Colgate Total", mfr: "Colgate-Palmolive" },
+    { name: "Sensodyne Pronamel", mfr: "Haleon" },
+    { name: "Oral-B Pro-Health", mfr: "P&G" },
+    { name: "Crest Pro-Health", mfr: "P&G" }
+  ],
+  "Allegra": [
+    { name: "Zyrtec", mfr: "J&J" },
+    { name: "Claritin", mfr: "Bayer" },
+    { name: "Xyzal", mfr: "Opella" },
+    { name: "Benadryl", mfr: "J&J" },
+    { name: "Aerius", mfr: "Organon" }
+  ],
+  "Aspercreme": [
+    { name: "Bengay", mfr: "J&J" },
+    { name: "Icy Hot", mfr: "Opella" },
+    { name: "Voltaren", mfr: "Haleon" },
+    { name: "Tiger Balm", mfr: "Haw Par" },
+    { name: "Salonpas", mfr: "Hisamitsu" }
+  ],
+  "Bisolvon": [
+    { name: "Mucosolvan", mfr: "Opella" },
+    { name: "Robitussin", mfr: "Haleon" },
+    { name: "Benylin", mfr: "J&J" },
+    { name: "Fluimucil", mfr: "Zambon" },
+    { name: "ACC", mfr: "Sandoz" }
+  ],
+  "Buscopan": [
+    { name: "Duspatalin", mfr: "Abbott" },
+    { name: "No-Spa", mfr: "Opella" },
+    { name: "Colpermin", mfr: "McNeil" },
+    { name: "Spasmalgon", mfr: "Sopharma" },
+    { name: "Mebeverine generic", mfr: "Various" }
+  ],
+  "Cenovis": [
+    { name: "Blackmores", mfr: "Kirin" },
+    { name: "Swisse", mfr: "H&H Group" },
+    { name: "Nature's Own", mfr: "Opella" },
+    { name: "Centrum", mfr: "Haleon" },
+    { name: "Berocca", mfr: "Bayer" }
+  ],
+  "Doliprane": [
+    { name: "Efferalgan", mfr: "UPSA" },
+    { name: "Dafalgan", mfr: "UPSA" },
+    { name: "Panadol", mfr: "Haleon" },
+    { name: "Tylenol", mfr: "J&J" },
+    { name: "Perdolan", mfr: "Omega Pharma" }
+  ],
+  "Dorflex": [
+    { name: "Torsilax", mfr: "Zodiac" },
+    { name: "Miosan", mfr: "Pfizer" },
+    { name: "Carisoprodol generic", mfr: "Various" },
+    { name: "Miorrelax", mfr: "EMS" },
+    { name: "Tandrilax", mfr: "Hypermarcas" }
+  ],
+  "Dulcolax": [
+    { name: "Senokot", mfr: "Bayer" },
+    { name: "Ex-Lax", mfr: "Haleon" },
+    { name: "MiraLax", mfr: "Bayer" },
+    { name: "Guttalax", mfr: "Opella" },
+    { name: "Laxoberal", mfr: "Opella" }
+  ],
+  "Enterogermina": [
+    { name: "Lacteol Fort", mfr: "Aptalis" },
+    { name: "Florastor", mfr: "Biocodex" },
+    { name: "BioGaia", mfr: "BioGaia" },
+    { name: "Ultralevure", mfr: "Biocodex" },
+    { name: "Lactibiane", mfr: "PiLeJe" }
+  ],
+  "Essentiale": [
+    { name: "Hepamerz", mfr: "Merz" },
+    { name: "Legalon", mfr: "Madaus" },
+    { name: "Phosphatidylcholine generic", mfr: "Various" },
+    { name: "Liv.52", mfr: "Himalaya" },
+    { name: "Hepa-Merz", mfr: "Merz" }
+  ],
+  "EVE": [
+    { name: "Nurofen", mfr: "Reckitt" },
+    { name: "Advil", mfr: "Haleon" },
+    { name: "Bufferin", mfr: "Daiichi Sankyo" },
+    { name: "Brufen", mfr: "Abbott" },
+    { name: "Ibuprom", mfr: "US Pharmacia" }
+  ],
+  "Icy Hot": [
+    { name: "Bengay", mfr: "J&J" },
+    { name: "Voltaren", mfr: "Haleon" },
+    { name: "Aspercreme", mfr: "Opella" },
+    { name: "Tiger Balm", mfr: "Haw Par" },
+    { name: "Salonpas", mfr: "Hisamitsu" }
+  ],
+  "Lactacyd": [
+    { name: "Canesbalance", mfr: "Bayer" },
+    { name: "Femfresh", mfr: "Church & Dwight" },
+    { name: "Vagisil", mfr: "Combe" },
+    { name: "Gynelotrimin", mfr: "Bayer" },
+    { name: "Saforelle", mfr: "Gilbert" }
+  ],
+  "Maalox": [
+    { name: "Gaviscon", mfr: "Reckitt" },
+    { name: "Rennie", mfr: "Bayer" },
+    { name: "Tums", mfr: "Haleon" },
+    { name: "Mylanta", mfr: "Infirst Healthcare" },
+    { name: "Rolaids", mfr: "Chattem" }
+  ],
+  "Magne B6": [
+    { name: "Magnesium Sandoz", mfr: "Sandoz" },
+    { name: "Berocca", mfr: "Bayer" },
+    { name: "Magnélis B6", mfr: "Ipsen" },
+    { name: "Slow-Mag", mfr: "Avion Pharmaceuticals" },
+    { name: "Natural Calm", mfr: "Natural Vitality" }
+  ],
+  "Mucosolvan": [
+    { name: "Bisolvon", mfr: "Opella" },
+    { name: "Fluimucil", mfr: "Zambon" },
+    { name: "ACC", mfr: "Sandoz" },
+    { name: "Robitussin", mfr: "Haleon" },
+    { name: "Exomuc", mfr: "Therabel" }
+  ],
+  "Novalgina": [
+    { name: "Buscopan Composto", mfr: "Opella" },
+    { name: "Tylenol", mfr: "J&J" },
+    { name: "Dipyrone generic", mfr: "Various" },
+    { name: "Novalgin", mfr: "Sanofi Germany" },
+    { name: "Baralgin", mfr: "Sanofi" }
+  ],
+  "Novanuit": [
+    { name: "ZzzQuil", mfr: "P&G" },
+    { name: "Donormyl", mfr: "Actavis" },
+    { name: "Euphytose Nuit", mfr: "Bayer" },
+    { name: "Mélatonine Pileje", mfr: "Pileje" },
+    { name: "Unisom", mfr: "Opella" }
+  ],
+  "Pharmaton": [
+    { name: "Supradyn", mfr: "Bayer" },
+    { name: "Centrum", mfr: "Haleon" },
+    { name: "Berocca", mfr: "Bayer" },
+    { name: "Targifor", mfr: "Opella" },
+    { name: "Vitabiotics Wellman", mfr: "Vitabiotics" }
+  ],
+  "Qunol": [
+    { name: "Natrol CoQ10", mfr: "Natrol" },
+    { name: "Nature Made CoQ10", mfr: "Pharmavite" },
+    { name: "Garden of Life CoQ10", mfr: "Nestlé Health Science" },
+    { name: "Solgar CoQ10", mfr: "Solgar" },
+    { name: "Jarrow Formulas CoQ10", mfr: "Jarrow" }
+  ],
+  "Sinuberase": [
+    { name: "Physiomer", mfr: "Gilbert" },
+    { name: "Sterimar", mfr: "Laboratoire de la Mer" },
+    { name: "Rhinomer", mfr: "Haleon" },
+    { name: "Otrivin Salin", mfr: "Haleon" },
+    { name: "Narhinel", mfr: "Omega Pharma" }
+  ],
+  "Unisom": [
+    { name: "ZzzQuil", mfr: "P&G" },
+    { name: "Sominex", mfr: "Haleon" },
+    { name: "Nytol", mfr: "Haleon" },
+    { name: "Donormyl", mfr: "Actavis" },
+    { name: "Novanuit", mfr: "Opella" }
+  ],
+  "Telfast": [
+    { name: "Zyrtec", mfr: "J&J" },
+    { name: "Claratyne", mfr: "Bayer" },
+    { name: "Aerius", mfr: "Organon" },
+    { name: "Xyzal", mfr: "Opella" },
+    { name: "Allegra", mfr: "Opella" }
+  ],
+  "Sheveu": [
+    { name: "Head & Shoulders", mfr: "P&G" },
+    { name: "Nizoral", mfr: "J&J" },
+    { name: "Neutrogena T/Gel", mfr: "J&J" },
+    { name: "Clear Anti-Dandruff", mfr: "Unilever" },
+    { name: "Selsun", mfr: "Opella" }
+  ],
+  "Cortizone-10": [
+    { name: "Cortaid", mfr: "J&J" },
+    { name: "Gold Bond Rapid Relief", mfr: "Chattem/Sanofi" },
+    { name: "Aveeno 1% HC", mfr: "J&J" },
+    { name: "Benadryl Itch Cream", mfr: "J&J" },
+    { name: "CeraVe Itch Relief", mfr: "L'Oréal" }
+  ],
+  "Erceflora": [
+    { name: "Enterogermina", mfr: "Opella" },
+    { name: "Florastor", mfr: "Biocodex" },
+    { name: "BioGaia", mfr: "BioGaia" },
+    { name: "Lacteol Fort", mfr: "Aptalis" },
+    { name: "Ultralevure", mfr: "Biocodex" }
+  ],
+  "Ostelin": [
+    { name: "Blackmores Vitamin D3", mfr: "Kirin" },
+    { name: "Swisse Vitamin D", mfr: "H&H Group" },
+    { name: "Nature's Own Vitamin D", mfr: "Opella" },
+    { name: "Centrum Vitamin D", mfr: "Haleon" },
+    { name: "Caltrate Vitamin D", mfr: "Haleon" }
+  ],
+  "Selsun": [
+    { name: "Head & Shoulders Clinical", mfr: "P&G" },
+    { name: "Nizoral", mfr: "J&J" },
+    { name: "Neutrogena T/Gel", mfr: "J&J" },
+    { name: "Denorex", mfr: "Medline" },
+    { name: "Sheveu", mfr: "Opella" }
+  ],
+  "Xyzal": [
+    { name: "Zyrtec", mfr: "J&J" },
+    { name: "Claritin", mfr: "Bayer" },
+    { name: "Allegra", mfr: "Opella" },
+    { name: "Astepro", mfr: "Bayer" },
+    { name: "Aerius", mfr: "Organon" }
+  ],
+  "Nasacort": [
+    { name: "Flonase", mfr: "Haleon" },
+    { name: "Rhinocort", mfr: "J&J" },
+    { name: "Nasonex", mfr: "Organon" },
+    { name: "Astepro", mfr: "Bayer" },
+    { name: "Allenasal", mfr: "Opella" }
+  ],
+  "Zantac-360": [
+    { name: "Pepcid AC", mfr: "J&J" },
+    { name: "Prilosec OTC", mfr: "P&G" },
+    { name: "Nexium 24HR", mfr: "Haleon" },
+    { name: "Tagamet HB", mfr: "Chattem" },
+    { name: "Omeprazole generic", mfr: "Various" }
+  ],
+  "Nature's Own": [
+    { name: "Blackmores", mfr: "Kirin" },
+    { name: "Swisse", mfr: "H&H Group" },
+    { name: "Cenovis", mfr: "Opella" },
+    { name: "Berocca", mfr: "Bayer" },
+    { name: "Vitabiotics", mfr: "Vitabiotics" }
+  ],
+  "No-Spa": [
+    { name: "Spasmalgon", mfr: "Sopharma" },
+    { name: "Buscopan", mfr: "Opella" },
+    { name: "Drotin", mfr: "Alkem Laboratories" },
+    { name: "Mebeverine generic", mfr: "Various" },
+    { name: "Duspatalin", mfr: "Abbott" }
+  ],
+  "Rhinatiol": [
+    { name: "Mucosolvan", mfr: "Opella" },
+    { name: "Fluimucil", mfr: "Zambon" },
+    { name: "Bisolvon", mfr: "Opella" },
+    { name: "Exomuc", mfr: "Therabel" },
+    { name: "ACC", mfr: "Sandoz" }
+  ],
+  "Rhinospray": [
+    { name: "Otrivin", mfr: "Haleon" },
+    { name: "Afrin", mfr: "Bayer" },
+    { name: "Sudafed Nasal Spray", mfr: "J&J" },
+    { name: "Iliadin", mfr: "Merck Consumer Health" },
+    { name: "Narhinel", mfr: "Omega Pharma" }
+  ],
+  "Thomapyrin": [
+    { name: "Excedrin", mfr: "Haleon" },
+    { name: "Spalt", mfr: "Sanofi Germany" },
+    { name: "Panadol Extra", mfr: "Haleon" },
+    { name: "Aspirin Complex", mfr: "Bayer" },
+    { name: "Migraine Stop", mfr: "Various" }
+  ],
+  "Lazolvan": [
+    { name: "ACC", mfr: "Sandoz" },
+    { name: "Fluimucil", mfr: "Zambon" },
+    { name: "Bisolvon", mfr: "Opella" },
+    { name: "Mucosolvan", mfr: "Opella" },
+    { name: "Exomuc", mfr: "Therabel" }
+  ],
+  "Baralgin": [
+    { name: "Novalgin", mfr: "Sanofi Germany" },
+    { name: "Buscopan Compositum", mfr: "Opella" },
+    { name: "Spasmo-Cibalgin", mfr: "Novartis" },
+    { name: "Analgin generic", mfr: "Various" },
+    { name: "Novalgina", mfr: "Opella" }
+  ],
+  "Laxoberal": [
+    { name: "Dulcolax", mfr: "Opella" },
+    { name: "Guttalax", mfr: "Opella" },
+    { name: "Senokot", mfr: "Bayer" },
+    { name: "Microlax", mfr: "J&J" },
+    { name: "MiraLax", mfr: "Bayer" }
+  ],
+  "Annasalbe": [
+    { name: "Bepanthen", mfr: "Bayer" },
+    { name: "Panthenol Roche", mfr: "Roche" },
+    { name: "Cicaplast Baume", mfr: "L'Oréal" },
+    { name: "Bepanthol", mfr: "Bayer" },
+    { name: "Dexpanthenol generic", mfr: "Various" }
+  ],
+  "Bisolnatur": [
+    { name: "Prospan", mfr: "Engelhard" },
+    { name: "Bronchostop", mfr: "Kwizda" },
+    { name: "Phytoxil Toux", mfr: "Opella" },
+    { name: "Hedera Helix generic", mfr: "Various" },
+    { name: "Stodal", mfr: "Boiron" }
+  ],
+  "Fenergan": [
+    { name: "Avomine", mfr: "Pfizer" },
+    { name: "Stemetil", mfr: "Pfizer" },
+    { name: "Dramamine", mfr: "Prestige Brands" },
+    { name: "Bonine", mfr: "Prestige Brands" },
+    { name: "Scopoderm", mfr: "Novartis" }
+  ],
+  "Mizollen": [
+    { name: "Aerius", mfr: "Organon" },
+    { name: "Zyrtec", mfr: "J&J" },
+    { name: "Telfast", mfr: "Opella" },
+    { name: "Polaramine", mfr: "Organon" },
+    { name: "Allegra", mfr: "Opella" }
+  ],
+  "Aneron Nyscaps": [
+    { name: "Travelmin", mfr: "Eisai" },
+    { name: "Senpaston", mfr: "Takeda" },
+    { name: "Ace Amin Cinnarizine", mfr: "SS Pharmaceutical" },
+    { name: "Dramamine", mfr: "Prestige Brands" },
+    { name: "Bonine", mfr: "Prestige Brands" }
+  ],
+  "Depura": [
+    { name: "Dibase", mfr: "Zydus" },
+    { name: "Dekristol", mfr: "Mibe" },
+    { name: "Vigantol", mfr: "Merck" },
+    { name: "Colecalciferolo generic", mfr: "Various" },
+    { name: "Ostelin", mfr: "Opella" }
+  ],
+  "Hythiol": [
+    { name: "Transino", mfr: "Daiichi Sankyo Healthcare" },
+    { name: "Chocola BB", mfr: "Eisai" },
+    { name: "Alinamin Ex Plus", mfr: "Takeda" },
+    { name: "Whitening supplement generics", mfr: "Various" },
+    { name: "Hakubi White C", mfr: "Rohto" }
+  ],
+  "Cialis": [
+    { name: "Viagra Connect", mfr: "Pfizer/Haleon" },
+    { name: "Levitra", mfr: "Bayer" },
+    { name: "Spedra", mfr: "Menarini" },
+    { name: "Sildenafil generic", mfr: "Various" },
+    { name: "Stendra", mfr: "Vivus" }
+  ],
+  "Calcium Corbiere": [
+    { name: "Calciprat", mfr: "Pharma Nord" },
+    { name: "Sandocal", mfr: "Novartis" },
+    { name: "Os-Cal", mfr: "Opella" },
+    { name: "Caltrate", mfr: "Haleon" },
+    { name: "Citracal", mfr: "Bayer" }
+  ],
+  "Drewell": [
+    { name: "Alesion", mfr: "Opella/Eisai" },
+    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" },
+    { name: "Patanol", mfr: "Novartis" },
+    { name: "Livostin", mfr: "J&J" },
+    { name: "Alaway", mfr: "Bausch+Lomb" }
+  ],
+  "Alesion": [
+    { name: "Drewell", mfr: "Opella/Eisai" },
+    { name: "Allegra", mfr: "Opella" },
+    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" },
+    { name: "Patanol Eye Drops", mfr: "Novartis" },
+    { name: "Livostin Eye Drops", mfr: "J&J" }
+  ],
+  "Maxilase": [
+    { name: "Lysopaine", mfr: "Ipsen" },
+    { name: "Hexaspray", mfr: "Ipsen" },
+    { name: "Rhinatiol", mfr: "Opella" },
+    { name: "Strepsils", mfr: "Reckitt" },
+    { name: "Neo-Angin", mfr: "Klosterfrau" }
+  ],
+  "Initiv": [
+    { name: "Flector Tissugel", mfr: "IBSA" },
+    { name: "Voltaren Patch", mfr: "Haleon" },
+    { name: "Salonpas", mfr: "Hisamitsu" },
+    { name: "Syntholkiné Chauffant", mfr: "Pierre Fabre" },
+    { name: "Bengay Patch", mfr: "J&J" }
+  ],
+  "Phytoxil": [
+    { name: "Prospan", mfr: "Engelhard" },
+    { name: "Bisolnatur", mfr: "Opella" },
+    { name: "Bronchostop", mfr: "Kwizda" },
+    { name: "Clarix Fenioux", mfr: "Fenioux" },
+    { name: "Stodal", mfr: "Boiron" }
+  ],
+  "Allenasal": [
+    { name: "Nasonex", mfr: "Organon" },
+    { name: "Flonase", mfr: "Haleon" },
+    { name: "Nasacort", mfr: "Opella" },
+    { name: "Avamys", mfr: "Haleon" },
+    { name: "Rhinocort", mfr: "J&J" }
+  ],
+  "Os-Cal": [
+    { name: "Caltrate", mfr: "Haleon" },
+    { name: "Citracal", mfr: "Bayer" },
+    { name: "Viactiv", mfr: "Nutraceutix" },
+    { name: "Calcium Corbiere", mfr: "Opella" },
+    { name: "Sandocal", mfr: "Novartis" }
+  ],
+  "Surulac": [
+    { name: "Duphalac", mfr: "Abbott" },
+    { name: "Forlax", mfr: "Beaufour Ipsen" },
+    { name: "Movicol", mfr: "Norgine" },
+    { name: "Lactulose Mylan", mfr: "Viatris" },
+    { name: "MiraLax", mfr: "Bayer" }
+  ],
+  "Guttalax": [
+    { name: "Dulcolax", mfr: "Opella" },
+    { name: "Laxoberal", mfr: "Opella" },
+    { name: "Microlax", mfr: "J&J" },
+    { name: "Regulax Pikosulfat", mfr: "Krewel Meuselbach" },
+    { name: "Senokot", mfr: "Bayer" }
+  ],
+  "Targifor": [
+    { name: "Pharmaton", mfr: "Opella" },
+    { name: "Supradyn", mfr: "Bayer" },
+    { name: "Centrum", mfr: "Haleon" },
+    { name: "Arginmax", mfr: "Daily Wellness" },
+    { name: "Berocca Performance", mfr: "Bayer" }
+  ]
+};
+const LINKS = [
+  { label: "Meta", url: c => `https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=${encodeURIComponent(c)}` },
+  { label: "Google", url: c => `https://adstransparency.google.com/?region=anywhere&query=${encodeURIComponent(c)}` },
+  { label: "Adweek", url: c => `https://www.adweek.com/?s=${encodeURIComponent(c)}` },
+  { label: "Contagious", url: c => `https://www.contagious.com/search?q=${encodeURIComponent(c)}` },
+  { label: "D&AD", url: c => `https://www.dandad.org/search?term=${encodeURIComponent(c)}` },
+  { label: "Campaign", url: c => `https://www.campaignlive.co.uk/search/articles?keywords=${encodeURIComponent(c)}&headlinesOnly=False` }
+];
+const allBrands = Object.keys(DATA).sort();
+let activeBrand = null;
+function renderBrandList(filter = "") {
+  const list = document.getElementById("brandList");
+  const filtered = allBrands.filter(b => b.toLowerCase().includes(filter.toLowerCase()));
+  list.innerHTML = filtered.map(b => `
+    <button class="brand-btn ${b === activeBrand ? 'active' : ''}" onclick="selectBrand('${b.replace(/'/g, "\\'")}')">${b}</button>
+  `).join("");
+}
+function selectBrand(brand) {
+  activeBrand = brand;
+  renderBrandList(document.getElementById("brandSearch").value);
+  renderContent(brand);
+}
+function renderContent(brand) {
+  const competitors = DATA[brand];
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <div class="brand-header">
+      <h2>${brand} <span class="count-badge">${competitors.length} competitors</span></h2>
+      <div class="meta">Competitor ad intelligence · ${competitors.length} sources mapped</div>
+    </div>
+    <div class="competitors-grid">
+      ${competitors.map(c => `
+        <div class="competitor-card">
+          <div class="comp-top">
+            <span class="comp-name">${c.name}</span>
+            <span class="comp-mfr">(${c.mfr})</span>
+          </div>
+          <div class="links-row">
+            ${LINKS.map(l => `<a class="link-pill" href="${l.url(c.name)}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+function filterBrands(val) {
+  renderBrandList(val);
+}
+// Init
+renderBrandList();
+</script>
+</body>
+</html>
