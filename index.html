@@ -159,6 +159,15 @@
     color: var(--green-50);
     letter-spacing: 0.05em;
   }
+  .disclaimer {
+    font-size: 12px;
+    color: #7a6200;
+    background: #fffbe6;
+    border: 1px solid #ffe066;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+  }
   /* ── COMPETITOR CARDS ── */
   .competitors-grid {
     display: flex;
@@ -694,6 +703,7 @@ function renderContent(brand) {
       <h2>${brand} <span class="count-badge">${competitors.length} competitors</span></h2>
       <div class="meta">Competitor ad intelligence · ${competitors.length} sources mapped</div>
     </div>
+    <div class="disclaimer">⚠️ The competitors' list was generated with AI - it is not exhaustive and may include errors. Reach out to <strong>Adrien Bouillot</strong> if you want to make any changes.</div>
     <div class="competitors-grid">
       ${competitors.map(c => `
         <div class="competitor-card">
