@@ -260,426 +260,433 @@
 <script>
 const DATA = {
   "ACT": [
-    { name: "Listerine", mfr: "J&J" },
-    { name: "Colgate Total", mfr: "Colgate-Palmolive" },
-    { name: "Sensodyne Pronamel", mfr: "Haleon" },
-    { name: "Oral-B Pro-Health", mfr: "P&G" },
-    { name: "Crest Pro-Health", mfr: "P&G" }
+    { name: "Colgate Total",      mfr: "Colgate-Palmolive", domain: "colgate.com" },
+    { name: "Crest Pro-Health",   mfr: "P&G",               domain: "crest.com" },
+    { name: "Listerine",          mfr: "J&J",               domain: "listerine.com" },
+    { name: "Oral-B Pro-Health",  mfr: "P&G",               domain: "oralb.com" },
+    { name: "Sensodyne Pronamel", mfr: "Haleon",            domain: "sensodyne.com" }
   ],
   "Allegra": [
-    { name: "Zyrtec", mfr: "J&J" },
-    { name: "Claritin", mfr: "Bayer" },
-    { name: "Xyzal", mfr: "Opella" },
-    { name: "Benadryl", mfr: "J&J" },
-    { name: "Aerius", mfr: "Organon" }
+    { name: "Aerius",   mfr: "Organon", domain: "aerius.com" },
+    { name: "Benadryl", mfr: "J&J",    domain: "benadryl.com" },
+    { name: "Claritin", mfr: "Bayer",  domain: "claritin.com" },
+    { name: "Xyzal",    mfr: "Opella", domain: "xyzal.com" },
+    { name: "Zyrtec",   mfr: "J&J",    domain: "zyrtec.com" }
   ],
   "Aspercreme": [
-    { name: "Bengay", mfr: "J&J" },
-    { name: "Icy Hot", mfr: "Opella" },
-    { name: "Voltaren", mfr: "Haleon" },
-    { name: "Tiger Balm", mfr: "Haw Par" },
-    { name: "Salonpas", mfr: "Hisamitsu" }
+    { name: "Bengay",     mfr: "J&J",       domain: "bengay.com" },
+    { name: "Icy Hot",    mfr: "Opella",    domain: "icyhot.com" },
+    { name: "Salonpas",   mfr: "Hisamitsu", domain: "salonpas.com" },
+    { name: "Tiger Balm", mfr: "Haw Par",   domain: "tigerbalm.com" },
+    { name: "Voltaren",   mfr: "Haleon",    domain: "voltaren.com" }
   ],
   "Bisolvon": [
-    { name: "Mucosolvan", mfr: "Opella" },
-    { name: "Robitussin", mfr: "Haleon" },
-    { name: "Benylin", mfr: "J&J" },
-    { name: "Fluimucil", mfr: "Zambon" },
-    { name: "ACC", mfr: "Sandoz" }
+    { name: "ACC",        mfr: "Sandoz",  domain: "acc-pharma.com" },
+    { name: "Benylin",    mfr: "J&J",     domain: "benylin.com" },
+    { name: "Fluimucil",  mfr: "Zambon",  domain: "fluimucil.com" },
+    { name: "Mucosolvan", mfr: "Opella",  domain: "mucosolvan.com" },
+    { name: "Robitussin", mfr: "Haleon",  domain: "robitussin.com" }
   ],
   "Buscopan": [
-    { name: "Duspatalin", mfr: "Abbott" },
-    { name: "No-Spa", mfr: "Opella" },
-    { name: "Colpermin", mfr: "McNeil" },
-    { name: "Spasmalgon", mfr: "Sopharma" },
-    { name: "Mebeverine generic", mfr: "Various" }
+    { name: "Colpermin",          mfr: "McNeil",   domain: "colpermin.co.uk" },
+    { name: "Duspatalin",         mfr: "Abbott",   domain: "duspatalin.com" },
+    { name: "Mebeverine generic", mfr: "Various" },
+    { name: "No-Spa",             mfr: "Opella",   domain: "no-spa.com" },
+    { name: "Spasmalgon",         mfr: "Sopharma" }
   ],
   "Cenovis": [
-    { name: "Blackmores", mfr: "Kirin" },
-    { name: "Swisse", mfr: "H&H Group" },
-    { name: "Nature's Own", mfr: "Opella" },
-    { name: "Centrum", mfr: "Haleon" },
-    { name: "Berocca", mfr: "Bayer" }
+    { name: "Berocca",     mfr: "Bayer",     domain: "berocca.com" },
+    { name: "Blackmores",  mfr: "Kirin",     domain: "blackmores.com.au" },
+    { name: "Centrum",     mfr: "Haleon",    domain: "centrum.com" },
+    { name: "Nature's Own", mfr: "Opella",  domain: "naturesown.com.au" },
+    { name: "Swisse",      mfr: "H&H Group", domain: "swisse.com" }
   ],
   "Doliprane": [
-    { name: "Efferalgan", mfr: "UPSA" },
-    { name: "Dafalgan", mfr: "UPSA" },
-    { name: "Panadol", mfr: "Haleon" },
-    { name: "Tylenol", mfr: "J&J" },
-    { name: "Perdolan", mfr: "Omega Pharma" }
+    { name: "Dafalgan",  mfr: "UPSA",        domain: "dafalgan.ch" },
+    { name: "Efferalgan", mfr: "UPSA",       domain: "efferalgan.com" },
+    { name: "Panadol",   mfr: "Haleon",      domain: "panadol.com" },
+    { name: "Perdolan",  mfr: "Omega Pharma" },
+    { name: "Tylenol",   mfr: "J&J",         domain: "tylenol.com" }
   ],
   "Dorflex": [
-    { name: "Torsilax", mfr: "Zodiac" },
-    { name: "Miosan", mfr: "Pfizer" },
     { name: "Carisoprodol generic", mfr: "Various" },
-    { name: "Miorrelax", mfr: "EMS" },
-    { name: "Tandrilax", mfr: "Hypermarcas" }
+    { name: "Miorrelax",            mfr: "EMS" },
+    { name: "Miosan",               mfr: "Pfizer" },
+    { name: "Tandrilax",            mfr: "Hypermarcas" },
+    { name: "Torsilax",             mfr: "Zodiac" }
   ],
   "Dulcolax": [
-    { name: "Senokot", mfr: "Bayer" },
-    { name: "Ex-Lax", mfr: "Haleon" },
-    { name: "MiraLax", mfr: "Bayer" },
-    { name: "Guttalax", mfr: "Opella" },
-    { name: "Laxoberal", mfr: "Opella" }
+    { name: "Benefiber", mfr: "Haleon",  domain: "benefiber.com" },
+    { name: "Colace",    mfr: "Pfizer",  domain: "colace.com" },
+    { name: "Duphalac",  mfr: "Abbott",  domain: "duphalac.com" },
+    { name: "Ex-Lax",    mfr: "Haleon",  domain: "exlax.com" },
+    { name: "Forlax",    mfr: "Ipsen",   domain: "forlax.fr" },
+    { name: "Guttalax",  mfr: "Opella",  domain: "guttalax.com" },
+    { name: "Laxoberal", mfr: "Opella",  domain: "laxoberal.com" },
+    { name: "Metamucil", mfr: "P&G",     domain: "metamucil.com" },
+    { name: "MiraLax",   mfr: "Bayer",   domain: "miralax.com" },
+    { name: "Movicol",   mfr: "Norgine", domain: "movicol.co.uk" },
+    { name: "Pedia-Lax", mfr: "Fleet",   domain: "pedia-lax.com" },
+    { name: "Senokot",   mfr: "Bayer",   domain: "senokot.com" }
   ],
   "Enterogermina": [
-    { name: "Lacteol Fort", mfr: "Aptalis" },
-    { name: "Florastor", mfr: "Biocodex" },
-    { name: "BioGaia", mfr: "BioGaia" },
-    { name: "Ultralevure", mfr: "Biocodex" },
-    { name: "Lactibiane", mfr: "PiLeJe" }
+    { name: "BioGaia",     mfr: "BioGaia",  domain: "biogaia.com" },
+    { name: "Florastor",   mfr: "Biocodex", domain: "florastor.com" },
+    { name: "Lacteol Fort", mfr: "Aptalis", domain: "lacteol.com" },
+    { name: "Lactibiane",  mfr: "PiLeJe",  domain: "pileje.com" },
+    { name: "Ultralevure", mfr: "Biocodex", domain: "ultralevure.com" }
   ],
   "Essentiale": [
-    { name: "Hepamerz", mfr: "Merz" },
-    { name: "Legalon", mfr: "Madaus" },
-    { name: "Phosphatidylcholine generic", mfr: "Various" },
-    { name: "Liv.52", mfr: "Himalaya" },
-    { name: "Hepa-Merz", mfr: "Merz" }
+    { name: "Hepa-Merz",                   mfr: "Merz",     domain: "merz.com" },
+    { name: "Hepamerz",                    mfr: "Merz",     domain: "merz.com" },
+    { name: "Legalon",                     mfr: "Madaus",   domain: "legalon.com" },
+    { name: "Liv.52",                      mfr: "Himalaya", domain: "himalayawellness.com" },
+    { name: "Phosphatidylcholine generic", mfr: "Various" }
   ],
   "EVE": [
-    { name: "Nurofen", mfr: "Reckitt" },
-    { name: "Advil", mfr: "Haleon" },
-    { name: "Bufferin", mfr: "Daiichi Sankyo" },
-    { name: "Brufen", mfr: "Abbott" },
-    { name: "Ibuprom", mfr: "US Pharmacia" }
+    { name: "Advil",    mfr: "Haleon",          domain: "advil.com" },
+    { name: "Brufen",   mfr: "Abbott",          domain: "brufen.com" },
+    { name: "Bufferin", mfr: "Daiichi Sankyo",  domain: "bufferin.com" },
+    { name: "Ibuprom",  mfr: "US Pharmacia" },
+    { name: "Nurofen",  mfr: "Reckitt",         domain: "nurofen.com" }
   ],
   "Icy Hot": [
-    { name: "Bengay", mfr: "J&J" },
-    { name: "Voltaren", mfr: "Haleon" },
-    { name: "Aspercreme", mfr: "Opella" },
-    { name: "Tiger Balm", mfr: "Haw Par" },
-    { name: "Salonpas", mfr: "Hisamitsu" }
+    { name: "Aspercreme", mfr: "Opella",    domain: "aspercreme.com" },
+    { name: "Bengay",     mfr: "J&J",       domain: "bengay.com" },
+    { name: "Salonpas",   mfr: "Hisamitsu", domain: "salonpas.com" },
+    { name: "Tiger Balm", mfr: "Haw Par",   domain: "tigerbalm.com" },
+    { name: "Voltaren",   mfr: "Haleon",    domain: "voltaren.com" }
   ],
   "Lactacyd": [
-    { name: "Canesbalance", mfr: "Bayer" },
-    { name: "Femfresh", mfr: "Church & Dwight" },
-    { name: "Vagisil", mfr: "Combe" },
+    { name: "Canesbalance", mfr: "Bayer",           domain: "canesten.com" },
+    { name: "Femfresh",     mfr: "Church & Dwight", domain: "femfresh.com" },
     { name: "Gynelotrimin", mfr: "Bayer" },
-    { name: "Saforelle", mfr: "Gilbert" }
+    { name: "Saforelle",    mfr: "Gilbert",          domain: "saforelle.com" },
+    { name: "Vagisil",      mfr: "Combe",            domain: "vagisil.com" }
   ],
   "Maalox": [
-    { name: "Gaviscon", mfr: "Reckitt" },
-    { name: "Rennie", mfr: "Bayer" },
-    { name: "Tums", mfr: "Haleon" },
-    { name: "Mylanta", mfr: "Infirst Healthcare" },
-    { name: "Rolaids", mfr: "Chattem" }
+    { name: "Gaviscon", mfr: "Reckitt",            domain: "gaviscon.com" },
+    { name: "Mylanta",  mfr: "Infirst Healthcare", domain: "mylanta.com" },
+    { name: "Rennie",   mfr: "Bayer",              domain: "rennie.com" },
+    { name: "Rolaids",  mfr: "Chattem",            domain: "rolaids.com" },
+    { name: "Tums",     mfr: "Haleon",             domain: "tums.com" }
   ],
   "Magne B6": [
+    { name: "Berocca",          mfr: "Bayer",                domain: "berocca.com" },
+    { name: "Magnélis B6",      mfr: "Ipsen" },
     { name: "Magnesium Sandoz", mfr: "Sandoz" },
-    { name: "Berocca", mfr: "Bayer" },
-    { name: "Magnélis B6", mfr: "Ipsen" },
-    { name: "Slow-Mag", mfr: "Avion Pharmaceuticals" },
-    { name: "Natural Calm", mfr: "Natural Vitality" }
+    { name: "Natural Calm",     mfr: "Natural Vitality",     domain: "naturalcalm.com" },
+    { name: "Slow-Mag",         mfr: "Avion Pharmaceuticals", domain: "slow-mag.com" }
   ],
   "Mucosolvan": [
-    { name: "Bisolvon", mfr: "Opella" },
-    { name: "Fluimucil", mfr: "Zambon" },
-    { name: "ACC", mfr: "Sandoz" },
-    { name: "Robitussin", mfr: "Haleon" },
-    { name: "Exomuc", mfr: "Therabel" }
+    { name: "ACC",        mfr: "Sandoz",  domain: "acc-pharma.com" },
+    { name: "Bisolvon",   mfr: "Opella",  domain: "bisolvon.com" },
+    { name: "Exomuc",     mfr: "Therabel" },
+    { name: "Fluimucil",  mfr: "Zambon",  domain: "fluimucil.com" },
+    { name: "Robitussin", mfr: "Haleon",  domain: "robitussin.com" }
   ],
   "Novalgina": [
-    { name: "Buscopan Composto", mfr: "Opella" },
-    { name: "Tylenol", mfr: "J&J" },
+    { name: "Baralgin",         mfr: "Sanofi" },
+    { name: "Buscopan Composto", mfr: "Opella",        domain: "buscopan.com" },
     { name: "Dipyrone generic", mfr: "Various" },
-    { name: "Novalgin", mfr: "Sanofi Germany" },
-    { name: "Baralgin", mfr: "Sanofi" }
+    { name: "Novalgin",         mfr: "Sanofi Germany", domain: "novalgin.com" },
+    { name: "Tylenol",          mfr: "J&J",            domain: "tylenol.com" }
   ],
   "Novanuit": [
-    { name: "ZzzQuil", mfr: "P&G" },
-    { name: "Donormyl", mfr: "Actavis" },
-    { name: "Euphytose Nuit", mfr: "Bayer" },
+    { name: "Donormyl",        mfr: "Actavis",       domain: "donormyl.fr" },
+    { name: "Euphytose Nuit",  mfr: "Bayer" },
     { name: "Mélatonine Pileje", mfr: "Pileje" },
-    { name: "Unisom", mfr: "Opella" }
+    { name: "Unisom",          mfr: "Opella",        domain: "unisom.com" },
+    { name: "ZzzQuil",         mfr: "P&G",           domain: "zzzquil.com" }
   ],
   "Pharmaton": [
-    { name: "Supradyn", mfr: "Bayer" },
-    { name: "Centrum", mfr: "Haleon" },
-    { name: "Berocca", mfr: "Bayer" },
-    { name: "Targifor", mfr: "Opella" },
-    { name: "Vitabiotics Wellman", mfr: "Vitabiotics" }
+    { name: "Berocca",            mfr: "Bayer",       domain: "berocca.com" },
+    { name: "Centrum",            mfr: "Haleon",      domain: "centrum.com" },
+    { name: "Supradyn",           mfr: "Bayer",       domain: "supradyn.com" },
+    { name: "Targifor",           mfr: "Opella" },
+    { name: "Vitabiotics Wellman", mfr: "Vitabiotics", domain: "vitabiotics.com" }
   ],
   "Qunol": [
-    { name: "Natrol CoQ10", mfr: "Natrol" },
-    { name: "Nature Made CoQ10", mfr: "Pharmavite" },
-    { name: "Garden of Life CoQ10", mfr: "Nestlé Health Science" },
-    { name: "Solgar CoQ10", mfr: "Solgar" },
-    { name: "Jarrow Formulas CoQ10", mfr: "Jarrow" }
+    { name: "Garden of Life CoQ10",  mfr: "Nestlé Health Science", domain: "gardenoflife.com" },
+    { name: "Jarrow Formulas CoQ10", mfr: "Jarrow",                domain: "jarrow.com" },
+    { name: "Natrol CoQ10",          mfr: "Natrol",                domain: "natrol.com" },
+    { name: "Nature Made CoQ10",     mfr: "Pharmavite",            domain: "naturemade.com" },
+    { name: "Solgar CoQ10",          mfr: "Solgar",                domain: "solgar.com" }
   ],
   "Sinuberase": [
-    { name: "Physiomer", mfr: "Gilbert" },
-    { name: "Sterimar", mfr: "Laboratoire de la Mer" },
-    { name: "Rhinomer", mfr: "Haleon" },
-    { name: "Otrivin Salin", mfr: "Haleon" },
-    { name: "Narhinel", mfr: "Omega Pharma" }
+    { name: "Narhinel",     mfr: "Omega Pharma" },
+    { name: "Otrivin Salin", mfr: "Haleon",                domain: "otrivin.com" },
+    { name: "Physiomer",    mfr: "Gilbert",                domain: "physiomer.com" },
+    { name: "Rhinomer",     mfr: "Haleon",                 domain: "rhinomer.com" },
+    { name: "Sterimar",     mfr: "Laboratoire de la Mer",  domain: "sterimar.com" }
   ],
   "Unisom": [
-    { name: "ZzzQuil", mfr: "P&G" },
-    { name: "Sominex", mfr: "Haleon" },
-    { name: "Nytol", mfr: "Haleon" },
-    { name: "Donormyl", mfr: "Actavis" },
-    { name: "Novanuit", mfr: "Opella" }
+    { name: "Donormyl", mfr: "Actavis", domain: "donormyl.fr" },
+    { name: "Novanuit", mfr: "Opella" },
+    { name: "Nytol",    mfr: "Haleon",  domain: "nytol.co.uk" },
+    { name: "Sominex",  mfr: "Haleon",  domain: "sominex.com" },
+    { name: "ZzzQuil",  mfr: "P&G",     domain: "zzzquil.com" }
   ],
   "Telfast": [
-    { name: "Zyrtec", mfr: "J&J" },
-    { name: "Claratyne", mfr: "Bayer" },
-    { name: "Aerius", mfr: "Organon" },
-    { name: "Xyzal", mfr: "Opella" },
-    { name: "Allegra", mfr: "Opella" }
+    { name: "Aerius",    mfr: "Organon", domain: "aerius.com" },
+    { name: "Allegra",   mfr: "Opella" },
+    { name: "Claratyne", mfr: "Bayer",   domain: "claratyne.com.au" },
+    { name: "Xyzal",     mfr: "Opella",  domain: "xyzal.com" },
+    { name: "Zyrtec",    mfr: "J&J",     domain: "zyrtec.com" }
   ],
   "Sheveu": [
-    { name: "Head & Shoulders", mfr: "P&G" },
-    { name: "Nizoral", mfr: "J&J" },
-    { name: "Neutrogena T/Gel", mfr: "J&J" },
-    { name: "Clear Anti-Dandruff", mfr: "Unilever" },
-    { name: "Selsun", mfr: "Opella" }
+    { name: "Clear Anti-Dandruff", mfr: "Unilever", domain: "clearshampoo.com" },
+    { name: "Head & Shoulders",    mfr: "P&G",      domain: "headandshoulders.com" },
+    { name: "Neutrogena T/Gel",    mfr: "J&J",      domain: "neutrogena.com" },
+    { name: "Nizoral",             mfr: "J&J",      domain: "nizoral.com" },
+    { name: "Selsun",              mfr: "Opella",   domain: "selsun.com" }
   ],
   "Cortizone-10": [
-    { name: "Cortaid", mfr: "J&J" },
-    { name: "Gold Bond Rapid Relief", mfr: "Chattem/Sanofi" },
-    { name: "Aveeno 1% HC", mfr: "J&J" },
-    { name: "Benadryl Itch Cream", mfr: "J&J" },
-    { name: "CeraVe Itch Relief", mfr: "L'Oréal" }
+    { name: "Aveeno 1% HC",          mfr: "J&J",          domain: "aveeno.com" },
+    { name: "Benadryl Itch Cream",   mfr: "J&J",          domain: "benadryl.com" },
+    { name: "CeraVe Itch Relief",    mfr: "L'Oréal",      domain: "cerave.com" },
+    { name: "Cortaid",               mfr: "J&J",          domain: "cortaid.com" },
+    { name: "Gold Bond Rapid Relief", mfr: "Chattem/Sanofi", domain: "goldbond.com" }
   ],
   "Erceflora": [
+    { name: "BioGaia",     mfr: "BioGaia",  domain: "biogaia.com" },
     { name: "Enterogermina", mfr: "Opella" },
-    { name: "Florastor", mfr: "Biocodex" },
-    { name: "BioGaia", mfr: "BioGaia" },
-    { name: "Lacteol Fort", mfr: "Aptalis" },
-    { name: "Ultralevure", mfr: "Biocodex" }
+    { name: "Florastor",   mfr: "Biocodex", domain: "florastor.com" },
+    { name: "Lacteol Fort", mfr: "Aptalis", domain: "lacteol.com" },
+    { name: "Ultralevure", mfr: "Biocodex", domain: "ultralevure.com" }
   ],
   "Ostelin": [
-    { name: "Blackmores Vitamin D3", mfr: "Kirin" },
-    { name: "Swisse Vitamin D", mfr: "H&H Group" },
-    { name: "Nature's Own Vitamin D", mfr: "Opella" },
-    { name: "Centrum Vitamin D", mfr: "Haleon" },
-    { name: "Caltrate Vitamin D", mfr: "Haleon" }
+    { name: "Blackmores Vitamin D3",  mfr: "Kirin",      domain: "blackmores.com.au" },
+    { name: "Caltrate Vitamin D",     mfr: "Haleon",     domain: "caltrate.com" },
+    { name: "Centrum Vitamin D",      mfr: "Haleon",     domain: "centrum.com" },
+    { name: "Nature's Own Vitamin D", mfr: "Opella",    domain: "naturesown.com.au" },
+    { name: "Swisse Vitamin D",       mfr: "H&H Group", domain: "swisse.com" }
   ],
   "Selsun": [
-    { name: "Head & Shoulders Clinical", mfr: "P&G" },
-    { name: "Nizoral", mfr: "J&J" },
-    { name: "Neutrogena T/Gel", mfr: "J&J" },
-    { name: "Denorex", mfr: "Medline" },
-    { name: "Sheveu", mfr: "Opella" }
+    { name: "Denorex",                  mfr: "Medline" },
+    { name: "Head & Shoulders Clinical", mfr: "P&G",  domain: "headandshoulders.com" },
+    { name: "Neutrogena T/Gel",         mfr: "J&J",   domain: "neutrogena.com" },
+    { name: "Nizoral",                  mfr: "J&J",   domain: "nizoral.com" },
+    { name: "Sheveu",                   mfr: "Opella" }
   ],
   "Xyzal": [
-    { name: "Zyrtec", mfr: "J&J" },
-    { name: "Claritin", mfr: "Bayer" },
-    { name: "Allegra", mfr: "Opella" },
-    { name: "Astepro", mfr: "Bayer" },
-    { name: "Aerius", mfr: "Organon" }
+    { name: "Aerius",   mfr: "Organon", domain: "aerius.com" },
+    { name: "Allegra",  mfr: "Opella" },
+    { name: "Astepro",  mfr: "Bayer",   domain: "astepro.com" },
+    { name: "Claritin", mfr: "Bayer",   domain: "claritin.com" },
+    { name: "Zyrtec",   mfr: "J&J",     domain: "zyrtec.com" }
   ],
   "Nasacort": [
-    { name: "Flonase", mfr: "Haleon" },
-    { name: "Rhinocort", mfr: "J&J" },
-    { name: "Nasonex", mfr: "Organon" },
-    { name: "Astepro", mfr: "Bayer" },
-    { name: "Allenasal", mfr: "Opella" }
+    { name: "Allenasal", mfr: "Opella" },
+    { name: "Astepro",   mfr: "Bayer",   domain: "astepro.com" },
+    { name: "Flonase",   mfr: "Haleon",  domain: "flonase.com" },
+    { name: "Nasonex",   mfr: "Organon", domain: "nasonex.com" },
+    { name: "Rhinocort", mfr: "J&J",     domain: "rhinocort.com" }
   ],
   "Zantac-360": [
-    { name: "Pepcid AC", mfr: "J&J" },
-    { name: "Prilosec OTC", mfr: "P&G" },
-    { name: "Nexium 24HR", mfr: "Haleon" },
-    { name: "Tagamet HB", mfr: "Chattem" },
-    { name: "Omeprazole generic", mfr: "Various" }
+    { name: "Nexium 24HR",       mfr: "Haleon",  domain: "nexium24hr.com" },
+    { name: "Omeprazole generic", mfr: "Various" },
+    { name: "Pepcid AC",         mfr: "J&J",     domain: "pepcid.com" },
+    { name: "Prilosec OTC",      mfr: "P&G",     domain: "prilosec.com" },
+    { name: "Tagamet HB",        mfr: "Chattem" }
   ],
   "Nature's Own": [
-    { name: "Blackmores", mfr: "Kirin" },
-    { name: "Swisse", mfr: "H&H Group" },
-    { name: "Cenovis", mfr: "Opella" },
-    { name: "Berocca", mfr: "Bayer" },
-    { name: "Vitabiotics", mfr: "Vitabiotics" }
+    { name: "Berocca",    mfr: "Bayer",       domain: "berocca.com" },
+    { name: "Blackmores", mfr: "Kirin",       domain: "blackmores.com.au" },
+    { name: "Cenovis",    mfr: "Opella",      domain: "cenovis.com.au" },
+    { name: "Swisse",     mfr: "H&H Group",   domain: "swisse.com" },
+    { name: "Vitabiotics", mfr: "Vitabiotics", domain: "vitabiotics.com" }
   ],
   "No-Spa": [
-    { name: "Spasmalgon", mfr: "Sopharma" },
-    { name: "Buscopan", mfr: "Opella" },
-    { name: "Drotin", mfr: "Alkem Laboratories" },
+    { name: "Buscopan",          mfr: "Opella",             domain: "buscopan.com" },
+    { name: "Drotin",            mfr: "Alkem Laboratories" },
+    { name: "Duspatalin",        mfr: "Abbott",             domain: "duspatalin.com" },
     { name: "Mebeverine generic", mfr: "Various" },
-    { name: "Duspatalin", mfr: "Abbott" }
+    { name: "Spasmalgon",        mfr: "Sopharma" }
   ],
   "Rhinatiol": [
-    { name: "Mucosolvan", mfr: "Opella" },
-    { name: "Fluimucil", mfr: "Zambon" },
-    { name: "Bisolvon", mfr: "Opella" },
-    { name: "Exomuc", mfr: "Therabel" },
-    { name: "ACC", mfr: "Sandoz" }
+    { name: "ACC",        mfr: "Sandoz",  domain: "acc-pharma.com" },
+    { name: "Bisolvon",   mfr: "Opella",  domain: "bisolvon.com" },
+    { name: "Exomuc",     mfr: "Therabel" },
+    { name: "Fluimucil",  mfr: "Zambon",  domain: "fluimucil.com" },
+    { name: "Mucosolvan", mfr: "Opella",  domain: "mucosolvan.com" }
   ],
   "Rhinospray": [
-    { name: "Otrivin", mfr: "Haleon" },
-    { name: "Afrin", mfr: "Bayer" },
-    { name: "Sudafed Nasal Spray", mfr: "J&J" },
-    { name: "Iliadin", mfr: "Merck Consumer Health" },
-    { name: "Narhinel", mfr: "Omega Pharma" }
+    { name: "Afrin",              mfr: "Bayer" },
+    { name: "Iliadin",            mfr: "Merck Consumer Health" },
+    { name: "Narhinel",           mfr: "Omega Pharma" },
+    { name: "Otrivin",            mfr: "Haleon",  domain: "otrivin.com" },
+    { name: "Sudafed Nasal Spray", mfr: "J&J" }
   ],
   "Thomapyrin": [
-    { name: "Excedrin", mfr: "Haleon" },
-    { name: "Spalt", mfr: "Sanofi Germany" },
-    { name: "Panadol Extra", mfr: "Haleon" },
     { name: "Aspirin Complex", mfr: "Bayer" },
-    { name: "Migraine Stop", mfr: "Various" }
+    { name: "Excedrin",        mfr: "Haleon",       domain: "excedrin.com" },
+    { name: "Migraine Stop",   mfr: "Various" },
+    { name: "Panadol Extra",   mfr: "Haleon",       domain: "panadol.com" },
+    { name: "Spalt",           mfr: "Sanofi Germany" }
   ],
   "Lazolvan": [
-    { name: "ACC", mfr: "Sandoz" },
-    { name: "Fluimucil", mfr: "Zambon" },
-    { name: "Bisolvon", mfr: "Opella" },
-    { name: "Mucosolvan", mfr: "Opella" },
-    { name: "Exomuc", mfr: "Therabel" }
+    { name: "ACC",        mfr: "Sandoz",  domain: "acc-pharma.com" },
+    { name: "Bisolvon",   mfr: "Opella",  domain: "bisolvon.com" },
+    { name: "Exomuc",     mfr: "Therabel" },
+    { name: "Fluimucil",  mfr: "Zambon",  domain: "fluimucil.com" },
+    { name: "Mucosolvan", mfr: "Opella",  domain: "mucosolvan.com" }
   ],
   "Baralgin": [
-    { name: "Novalgin", mfr: "Sanofi Germany" },
-    { name: "Buscopan Compositum", mfr: "Opella" },
-    { name: "Spasmo-Cibalgin", mfr: "Novartis" },
-    { name: "Analgin generic", mfr: "Various" },
-    { name: "Novalgina", mfr: "Opella" }
+    { name: "Analgin generic",    mfr: "Various" },
+    { name: "Buscopan Compositum", mfr: "Opella",        domain: "buscopan.com" },
+    { name: "Novalgin",           mfr: "Sanofi Germany", domain: "novalgin.com" },
+    { name: "Novalgina",          mfr: "Opella" },
+    { name: "Spasmo-Cibalgin",    mfr: "Novartis" }
   ],
   "Laxoberal": [
     { name: "Dulcolax", mfr: "Opella" },
-    { name: "Guttalax", mfr: "Opella" },
-    { name: "Senokot", mfr: "Bayer" },
-    { name: "Microlax", mfr: "J&J" },
-    { name: "MiraLax", mfr: "Bayer" }
+    { name: "Guttalax", mfr: "Opella", domain: "guttalax.com" },
+    { name: "Microlax", mfr: "J&J",    domain: "microlax.com" },
+    { name: "MiraLax",  mfr: "Bayer",  domain: "miralax.com" },
+    { name: "Senokot",  mfr: "Bayer",  domain: "senokot.com" }
   ],
   "Annasalbe": [
-    { name: "Bepanthen", mfr: "Bayer" },
-    { name: "Panthenol Roche", mfr: "Roche" },
-    { name: "Cicaplast Baume", mfr: "L'Oréal" },
-    { name: "Bepanthol", mfr: "Bayer" },
-    { name: "Dexpanthenol generic", mfr: "Various" }
+    { name: "Bepanthen",           mfr: "Bayer",   domain: "bepanthen.com" },
+    { name: "Bepanthol",           mfr: "Bayer",   domain: "bepanthen.com" },
+    { name: "Cicaplast Baume",     mfr: "L'Oréal", domain: "laroche-posay.com" },
+    { name: "Dexpanthenol generic", mfr: "Various" },
+    { name: "Panthenol Roche",     mfr: "Roche" }
   ],
   "Bisolnatur": [
-    { name: "Prospan", mfr: "Engelhard" },
-    { name: "Bronchostop", mfr: "Kwizda" },
-    { name: "Phytoxil Toux", mfr: "Opella" },
+    { name: "Bronchostop",          mfr: "Kwizda",    domain: "bronchostop.com" },
     { name: "Hedera Helix generic", mfr: "Various" },
-    { name: "Stodal", mfr: "Boiron" }
+    { name: "Phytoxil Toux",        mfr: "Opella" },
+    { name: "Prospan",              mfr: "Engelhard", domain: "prospan.com" },
+    { name: "Stodal",              mfr: "Boiron",    domain: "boiron.com" }
   ],
   "Fenergan": [
-    { name: "Avomine", mfr: "Pfizer" },
-    { name: "Stemetil", mfr: "Pfizer" },
-    { name: "Dramamine", mfr: "Prestige Brands" },
-    { name: "Bonine", mfr: "Prestige Brands" },
-    { name: "Scopoderm", mfr: "Novartis" }
+    { name: "Avomine",   mfr: "Pfizer" },
+    { name: "Bonine",    mfr: "Prestige Brands", domain: "bonine.com" },
+    { name: "Dramamine", mfr: "Prestige Brands", domain: "dramamine.com" },
+    { name: "Scopoderm", mfr: "Novartis" },
+    { name: "Stemetil",  mfr: "Pfizer" }
   ],
   "Mizollen": [
-    { name: "Aerius", mfr: "Organon" },
-    { name: "Zyrtec", mfr: "J&J" },
-    { name: "Telfast", mfr: "Opella" },
+    { name: "Aerius",    mfr: "Organon", domain: "aerius.com" },
+    { name: "Allegra",   mfr: "Opella" },
     { name: "Polaramine", mfr: "Organon" },
-    { name: "Allegra", mfr: "Opella" }
+    { name: "Telfast",   mfr: "Opella" },
+    { name: "Zyrtec",    mfr: "J&J",     domain: "zyrtec.com" }
   ],
   "Aneron Nyscaps": [
-    { name: "Travelmin", mfr: "Eisai" },
-    { name: "Senpaston", mfr: "Takeda" },
     { name: "Ace Amin Cinnarizine", mfr: "SS Pharmaceutical" },
-    { name: "Dramamine", mfr: "Prestige Brands" },
-    { name: "Bonine", mfr: "Prestige Brands" }
+    { name: "Bonine",    mfr: "Prestige Brands", domain: "bonine.com" },
+    { name: "Dramamine", mfr: "Prestige Brands", domain: "dramamine.com" },
+    { name: "Senpaston", mfr: "Takeda" },
+    { name: "Travelmin", mfr: "Eisai" }
   ],
   "Depura": [
-    { name: "Dibase", mfr: "Zydus" },
-    { name: "Dekristol", mfr: "Mibe" },
-    { name: "Vigantol", mfr: "Merck" },
     { name: "Colecalciferolo generic", mfr: "Various" },
-    { name: "Ostelin", mfr: "Opella" }
+    { name: "Dekristol",  mfr: "Mibe" },
+    { name: "Dibase",     mfr: "Zydus" },
+    { name: "Ostelin",    mfr: "Opella" },
+    { name: "Vigantol",   mfr: "Merck" }
   ],
   "Hythiol": [
-    { name: "Transino", mfr: "Daiichi Sankyo Healthcare" },
-    { name: "Chocola BB", mfr: "Eisai" },
-    { name: "Alinamin Ex Plus", mfr: "Takeda" },
-    { name: "Whitening supplement generics", mfr: "Various" },
-    { name: "Hakubi White C", mfr: "Rohto" }
+    { name: "Alinamin Ex Plus",          mfr: "Takeda" },
+    { name: "Chocola BB",                mfr: "Eisai",                    domain: "chocolabb.com" },
+    { name: "Hakubi White C",            mfr: "Rohto" },
+    { name: "Transino",                  mfr: "Daiichi Sankyo Healthcare", domain: "transino.jp" },
+    { name: "Whitening supplement generics", mfr: "Various" }
   ],
   "Cialis": [
-    { name: "Viagra Connect", mfr: "Pfizer/Haleon" },
-    { name: "Levitra", mfr: "Bayer" },
-    { name: "Spedra", mfr: "Menarini" },
+    { name: "Levitra",          mfr: "Bayer",        domain: "levitra.com" },
     { name: "Sildenafil generic", mfr: "Various" },
-    { name: "Stendra", mfr: "Vivus" }
+    { name: "Spedra",           mfr: "Menarini" },
+    { name: "Stendra",          mfr: "Vivus" },
+    { name: "Viagra Connect",   mfr: "Pfizer/Haleon", domain: "viagra.com" }
   ],
   "Calcium Corbiere": [
     { name: "Calciprat", mfr: "Pharma Nord" },
-    { name: "Sandocal", mfr: "Novartis" },
-    { name: "Os-Cal", mfr: "Opella" },
-    { name: "Caltrate", mfr: "Haleon" },
-    { name: "Citracal", mfr: "Bayer" }
+    { name: "Caltrate",  mfr: "Haleon",   domain: "caltrate.com" },
+    { name: "Citracal",  mfr: "Bayer",    domain: "citracal.com" },
+    { name: "Os-Cal",    mfr: "Opella",   domain: "oscal.com" },
+    { name: "Sandocal",  mfr: "Novartis", domain: "sandoz.com" }
   ],
   "Drewell": [
-    { name: "Alesion", mfr: "Opella/Eisai" },
-    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" },
-    { name: "Patanol", mfr: "Novartis" },
-    { name: "Livostin", mfr: "J&J" },
-    { name: "Alaway", mfr: "Bausch+Lomb" }
+    { name: "Alaway",          mfr: "Bausch+Lomb" },
+    { name: "Alesion",         mfr: "Opella/Eisai" },
+    { name: "Livostin",        mfr: "J&J" },
+    { name: "Patanol",         mfr: "Novartis" },
+    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" }
   ],
   "Alesion": [
-    { name: "Drewell", mfr: "Opella/Eisai" },
-    { name: "Allegra", mfr: "Opella" },
-    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" },
+    { name: "Allegra",          mfr: "Opella" },
+    { name: "Drewell",          mfr: "Opella/Eisai" },
+    { name: "Livostin Eye Drops", mfr: "J&J" },
     { name: "Patanol Eye Drops", mfr: "Novartis" },
-    { name: "Livostin Eye Drops", mfr: "J&J" }
+    { name: "Zaditen Eye Drops", mfr: "Bausch+Lomb" }
   ],
   "Maxilase": [
-    { name: "Lysopaine", mfr: "Ipsen" },
     { name: "Hexaspray", mfr: "Ipsen" },
+    { name: "Lysopaine", mfr: "Ipsen" },
+    { name: "Neo-Angin", mfr: "Klosterfrau", domain: "neo-angin.de" },
     { name: "Rhinatiol", mfr: "Opella" },
-    { name: "Strepsils", mfr: "Reckitt" },
-    { name: "Neo-Angin", mfr: "Klosterfrau" }
+    { name: "Strepsils", mfr: "Reckitt",     domain: "strepsils.com" }
   ],
   "Initiv": [
-    { name: "Flector Tissugel", mfr: "IBSA" },
-    { name: "Voltaren Patch", mfr: "Haleon" },
-    { name: "Salonpas", mfr: "Hisamitsu" },
+    { name: "Bengay Patch",          mfr: "J&J",          domain: "bengay.com" },
+    { name: "Flector Tissugel",      mfr: "IBSA" },
+    { name: "Salonpas",              mfr: "Hisamitsu",    domain: "salonpas.com" },
     { name: "Syntholkiné Chauffant", mfr: "Pierre Fabre" },
-    { name: "Bengay Patch", mfr: "J&J" }
+    { name: "Voltaren Patch",        mfr: "Haleon",       domain: "voltaren.com" }
   ],
   "Phytoxil": [
-    { name: "Prospan", mfr: "Engelhard" },
-    { name: "Bisolnatur", mfr: "Opella" },
-    { name: "Bronchostop", mfr: "Kwizda" },
+    { name: "Bisolnatur",   mfr: "Opella" },
+    { name: "Bronchostop",  mfr: "Kwizda",    domain: "bronchostop.com" },
     { name: "Clarix Fenioux", mfr: "Fenioux" },
-    { name: "Stodal", mfr: "Boiron" }
+    { name: "Prospan",      mfr: "Engelhard", domain: "prospan.com" },
+    { name: "Stodal",       mfr: "Boiron",    domain: "boiron.com" }
   ],
   "Allenasal": [
-    { name: "Nasonex", mfr: "Organon" },
-    { name: "Flonase", mfr: "Haleon" },
-    { name: "Nasacort", mfr: "Opella" },
-    { name: "Avamys", mfr: "Haleon" },
-    { name: "Rhinocort", mfr: "J&J" }
+    { name: "Avamys",    mfr: "Haleon",  domain: "avamys.com" },
+    { name: "Flonase",   mfr: "Haleon",  domain: "flonase.com" },
+    { name: "Nasacort",  mfr: "Opella" },
+    { name: "Nasonex",   mfr: "Organon", domain: "nasonex.com" },
+    { name: "Rhinocort", mfr: "J&J",     domain: "rhinocort.com" }
   ],
   "Os-Cal": [
-    { name: "Caltrate", mfr: "Haleon" },
-    { name: "Citracal", mfr: "Bayer" },
-    { name: "Viactiv", mfr: "Nutraceutix" },
     { name: "Calcium Corbiere", mfr: "Opella" },
-    { name: "Sandocal", mfr: "Novartis" }
+    { name: "Caltrate",    mfr: "Haleon",      domain: "caltrate.com" },
+    { name: "Citracal",    mfr: "Bayer",       domain: "citracal.com" },
+    { name: "Sandocal",    mfr: "Novartis",    domain: "sandoz.com" },
+    { name: "Viactiv",     mfr: "Nutraceutix", domain: "viactiv.com" }
   ],
   "Surulac": [
-    { name: "Duphalac", mfr: "Abbott" },
-    { name: "Forlax", mfr: "Beaufour Ipsen" },
-    { name: "Movicol", mfr: "Norgine" },
+    { name: "Duphalac",      mfr: "Abbott",        domain: "duphalac.com" },
+    { name: "Forlax",        mfr: "Beaufour Ipsen", domain: "forlax.fr" },
     { name: "Lactulose Mylan", mfr: "Viatris" },
-    { name: "MiraLax", mfr: "Bayer" }
+    { name: "MiraLax",       mfr: "Bayer",         domain: "miralax.com" },
+    { name: "Movicol",       mfr: "Norgine",       domain: "movicol.co.uk" }
   ],
   "Guttalax": [
-    { name: "Dulcolax", mfr: "Opella" },
-    { name: "Laxoberal", mfr: "Opella" },
-    { name: "Microlax", mfr: "J&J" },
+    { name: "Dulcolax",          mfr: "Opella" },
+    { name: "Laxoberal",         mfr: "Opella",             domain: "laxoberal.com" },
+    { name: "Microlax",          mfr: "J&J",                domain: "microlax.com" },
     { name: "Regulax Pikosulfat", mfr: "Krewel Meuselbach" },
-    { name: "Senokot", mfr: "Bayer" }
+    { name: "Senokot",           mfr: "Bayer",              domain: "senokot.com" }
   ],
   "Targifor": [
-    { name: "Pharmaton", mfr: "Opella" },
-    { name: "Supradyn", mfr: "Bayer" },
-    { name: "Centrum", mfr: "Haleon" },
-    { name: "Arginmax", mfr: "Daily Wellness" },
-    { name: "Berocca Performance", mfr: "Bayer" }
+    { name: "Arginmax",          mfr: "Daily Wellness" },
+    { name: "Berocca Performance", mfr: "Bayer",  domain: "berocca.com" },
+    { name: "Centrum",           mfr: "Haleon",   domain: "centrum.com" },
+    { name: "Pharmaton",         mfr: "Opella" },
+    { name: "Supradyn",          mfr: "Bayer",    domain: "supradyn.com" }
   ]
 };
 const LINKS = [
-  { label: "Meta", url: c => `https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=${encodeURIComponent(c)}` },
-  { label: "Google", url: c => `https://adstransparency.google.com/?region=anywhere&query=${encodeURIComponent(c)}` },
-  { label: "Adweek", url: c => `https://www.adweek.com/?s=${encodeURIComponent(c)}` },
-  { label: "Contagious", url: c => `https://www.contagious.com/search?q=${encodeURIComponent(c)}` },
-  { label: "D&AD", url: c => `https://www.dandad.org/search?term=${encodeURIComponent(c)}` },
-  { label: "Campaign", url: c => `https://www.campaignlive.co.uk/search/articles?keywords=${encodeURIComponent(c)}&headlinesOnly=False` }
+  { label: "Meta",      url: (n, d) => `https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=ALL&q=${encodeURIComponent(n)}` },
+  { label: "Google Ads", url: (n, d) => `https://adstransparency.google.com/?region=anywhere&query=${encodeURIComponent(n)}${d ? '&domain='+d : ''}` },
+  { label: "Adweek",    url: (n, d) => `https://www.adweek.com/?s=${encodeURIComponent(n)}` },
+  { label: "Contagious", url: (n, d) => `https://www.contagious.com/search?q=${encodeURIComponent(n)}` },
+  { label: "D&AD",      url: (n, d) => `https://www.dandad.org/search?term=${encodeURIComponent(n)}` },
+  { label: "Campaign",  url: (n, d) => `https://www.campaignlive.co.uk/search/articles?keywords=${encodeURIComponent(n)}&headlinesOnly=False` }
 ];
 const allBrands = Object.keys(DATA).sort();
 let activeBrand = null;
@@ -712,7 +719,7 @@ function renderContent(brand) {
             <span class="comp-mfr">(${c.mfr})</span>
           </div>
           <div class="links-row">
-            ${LINKS.map(l => `<a class="link-pill" href="${l.url(c.name)}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+            ${LINKS.map(l => `<a class="link-pill" href="${l.url(c.name, c.domain)}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
           </div>
         </div>
       `).join("")}
